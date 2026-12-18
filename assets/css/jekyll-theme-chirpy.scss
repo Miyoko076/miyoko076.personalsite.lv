@@ -272,14 +272,16 @@ body.has-sidebar #main-wrapper {
      한정한다. (이 한정이 없으면 HIDDEN 으로 재숨김될 때도 투명해져서
      "배경이 사라지는" 것처럼 보인다.) hux-visible 등장 시엔 아래에서 불투명 복원.
      [변경] 히어로 유무와 무관하게 동일 효과를 주기 위해 .has-hero 조건을 뺐다. */
+  /* [글자색 2026-12-18] 흰색(#fff) 대신 #e8e6e3. Dark Reader 가 다크(밝기 100)에서
+     흰 글자를 바꾸는 색으로, 히어로 제목·부제·작성자 줄과 같다(사용자 요청). */
   body:not(.hux-hidden):not(.hux-visible) #main-wrapper #topbar-wrapper {
     background-color: transparent;
-    color: #fff;
+    color: #e8e6e3;
   }
   #main-wrapper #topbar-wrapper #breadcrumb,
   #main-wrapper #topbar-wrapper #breadcrumb a,
   #main-wrapper #topbar-wrapper .btn {
-    color: #fff;
+    color: #e8e6e3;
     /* 글자색도 topbar 배경과 같은 시간 동안 페이드 (툭 튀지 않게) */
     transition: color var(--hux-header-anim);
   }
@@ -612,13 +614,18 @@ body.has-sidebar #main-wrapper {
   text-decoration: none;
 }
 
+/* [글자색 2026-12-18] 제목·부제·메타는 흰색(#fff) 대신 #e8e6e3 계열.
+   Dark Reader 가 다크(밝기 100)에서 바꾼 값을 그대로 쓴다(사용자 요청).
+   #fff → #e8e6e3, 흰색 90% → rgba(232,230,227,.9), 85% → rgba(232,230,227,.85).
+   태그 알약은 그대로 흰색. */
+
 /* 제목 */
 .hux-hero__title {
   margin: 0 0 0.5rem;
   font-size: 2rem;   /* 모바일 */
   font-weight: 800;
   line-height: 1.2;
-  color: #fff;
+  color: #e8e6e3;
 }
 
 /* 부제 */
@@ -627,7 +634,7 @@ body.has-sidebar #main-wrapper {
   font-size: 1.1rem; /* 모바일 */
   font-weight: 300;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(232, 230, 227, 0.9);
 }
 
 /* 메타 (작성자 · 날짜) */
@@ -635,11 +642,11 @@ body.has-sidebar #main-wrapper {
   font-size: 0.95rem;
   font-style: italic;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(232, 230, 227, 0.85);
 }
 
 .hux-hero__meta a {
-  color: #fff;
+  color: #e8e6e3;
 }
 
 /* 데스크톱 확대 — Hux 반응형 값 참고.
