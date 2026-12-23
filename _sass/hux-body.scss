@@ -1,0 +1,415 @@
+/* 포스트 본문에 Hux 테마(Bootstrap 3 + hux-blog.css + syntax.css)의 글자·색을 입힌다.
+   다크모드는 Dark Reader 가 라이트 색을 변환한다(_javascript/modules/dark-reader.js).
+   여기 있는 다크 색은 같은 방식(밝기 120)으로 구한 값이고, JS 가 꺼져 있을 때만 쓰인다.
+   가로 여백은 토글 들여쓰기 등이 쓰므로 margin 단축 속성을 쓰지 않는다. */
+
+@use 'abstracts/variables' as v;
+
+/* has-sidebar 는 포스트가 아닌 페이지에만 붙는다 */
+$scope: 'body:not(.has-sidebar) .content';
+
+$hux-font:
+  -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, 'PingFang SC',
+  'Hiragino Sans GB', STHeiti, 'Microsoft YaHei', 'Microsoft JhengHei',
+  'Source Han Sans SC', 'Noto Sans CJK SC', 'Source Han Sans CN',
+  'Noto Sans SC', 'Source Han Sans TC', 'Noto Sans CJK TC',
+  'WenQuanYi Micro Hei', SimSun, sans-serif;
+
+$hux-mono: Menlo, Monaco, Consolas, 'Courier New', monospace;
+
+/* ---------- 색 ---------- */
+
+@mixin light-palette {
+  --hux-text: #404040;
+  --hux-link: #337ab7;
+  --hux-link-hover: #0085a1;
+  --hux-quote-text: gray;
+  --hux-quote-border: #eee;
+  --hux-hr: #eee;
+  --hux-code-text: #c7254e;
+  --hux-pre-text: #333;
+  --hux-pre-bg: #f8f8f8;
+  --hux-pre-border: #ccc;
+  --hux-selection-text: #fff;
+  --hux-selection-bg: #0085a1;
+  --hux-mark-text: #000;
+  --hux-mark-bg: #fcf8e3;
+  --hux-abbr-border: #777;
+}
+
+@mixin dark-palette {
+  --hux-text: #e6dfd6;
+  --hux-link: #7ec7ff;
+  --hux-link-hover: #6dffff;
+  --hux-quote-text: #b6ac9b;
+  --hux-quote-border: #404447;
+  --hux-hr: #404447;
+  --hux-code-text: #ff5884;
+  --hux-pre-text: #f0eae2;
+  --hux-pre-bg: #222425;
+  --hux-pre-border: #4a5254;
+  --hux-selection-text: #fff;
+  --hux-selection-bg: #005ccc;
+  --hux-mark-text: #fff;
+  --hux-mark-bg: #383006;
+  --hux-abbr-border: #797164;
+}
+
+/* ---------- 코드 하이라이트 ----------
+   같은 색으로 묶는 기준은 Chirpy 라이트 테마, 색 값은 Hux. 다크도 같은 묶음을 쓴다. */
+
+@mixin syntax-reset {
+  .highlight span {
+    color: inherit;
+    background-color: transparent;
+    font-weight: inherit;
+    font-style: inherit;
+  }
+}
+
+@mixin chirpy-groups($keyword, $number, $string, $builtin, $green, $function, $comment) {
+  .highlight {
+    .k, .kd, .kn, .kp, .kr, .kt, .kv { color: $keyword; }
+
+    .kc, .l, .ld, .m, .mb, .mf, .mh, .mi, .il, .mo, .mx,
+    .sb, .bp, .ne, .nl, .py, .nv, .vc, .vg, .vi, .vm, .o, .ow { color: $number; }
+
+    .gh, .gu { color: $number; font-weight: bold; }
+
+    .s, .sa, .sc, .dl, .sd, .s2, .se, .sh, .sx, .s1, .ss { color: $string; }
+
+    .nb, .nc, .no, .nn { color: $builtin; }
+
+    .sr, .na, .nt { color: $green; }
+
+    .nd, .nf, .fm { color: $function; }
+
+    .c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs, .gl, .gt { color: $comment; }
+
+    .ge { font-style: italic; }
+
+    .gs { font-weight: bold; }
+  }
+}
+
+@mixin light-syntax {
+  @include syntax-reset;
+  @include chirpy-groups(#445588, #009999, #dd1144, #0086b3, #009926, #990000, #999988);
+
+  .highlight .gd { color: #000000; background-color: #ffdddd; }
+  .highlight .gd .x { color: #000000; background-color: #ffaaaa; }
+  .highlight .gi { color: #000000; background-color: #ddffdd; }
+  .highlight .gi .x { color: #000000; background-color: #aaffaa; }
+  .highlight .err { color: #a61717; background-color: #e3d2d2; }
+  .highlight .gr { color: #aa0000; }
+}
+
+@mixin dark-syntax {
+  @include syntax-reset;
+  @include chirpy-groups(#a7c7ec, #74ffff, #ff4078, #5ffdff, #74ffa3, #ff7474, #c2b9aa);
+
+  .highlight .gd { color: #fff; background-color: #550000; }
+  .highlight .gd .x { color: #fff; background-color: #7a0000; }
+  .highlight .gi { color: #fff; background-color: #165500; }
+  .highlight .gi .x { color: #fff; background-color: #1f7a00; }
+  .highlight .err { color: #ff7171; background-color: #462b2b; }
+  .highlight .gr { color: #ff6666; }
+
+  a:not(.img-link):not(.anchor):focus {
+    outline-color: #df9400;
+  }
+}
+
+/* ---------- 모드별 적용 (속성이 없으면 시스템 설정을 따른다) ---------- */
+
+:root[#{v.$theme-attr}='light'] {
+  @include light-palette;
+}
+
+:root[#{v.$theme-attr}='dark'] {
+  @include dark-palette;
+}
+
+:root:not([#{v.$theme-attr}]) {
+  @media (prefers-color-scheme: light) {
+    @include light-palette;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    @include dark-palette;
+  }
+}
+
+:root[#{v.$theme-attr}='light'] #{$scope} {
+  @include light-syntax;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([#{v.$theme-attr}]) #{$scope} {
+    @include light-syntax;
+  }
+}
+
+:root[#{v.$theme-attr}='dark'] #{$scope} {
+  @include dark-syntax;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([#{v.$theme-attr}]) #{$scope} {
+    @include dark-syntax;
+  }
+}
+
+/* ---------- 본문 ---------- */
+
+#{$scope} {
+  font-family: $hux-font;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--hux-text);
+  -webkit-font-smoothing: auto;
+  margin-top: 0;
+
+  /* 첫 요소의 위 여백이 .content 여백과 합쳐지지 않게 막는다 */
+  &::before {
+    content: '';
+    display: table;
+  }
+
+  @media (min-width: 768px) {
+    margin-top: 20px;
+  }
+
+  ::selection {
+    color: var(--hux-selection-text);
+    text-shadow: none;
+    background: var(--hux-selection-bg);
+  }
+
+  img::selection {
+    background: transparent;
+  }
+
+  /* 제목 */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: $hux-font;
+    font-weight: 700;
+    line-height: 1.1;
+    color: inherit;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  h4 {
+    font-size: 21px;
+  }
+
+  h5 {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  h6 {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  h5 + p,
+  h6 + p {
+    margin-top: 5px;
+  }
+
+  /* 링크 (이미지 링크와 제목 앵커 제외) */
+  a:not(.img-link):not(.anchor) {
+    color: var(--hux-link);
+    border-bottom: 0;
+    text-decoration: none;
+
+    &:hover,
+    &:active {
+      outline: 0;
+    }
+
+    &:hover,
+    &:focus {
+      color: var(--hux-link-hover) !important; /* Chirpy 도 !important 를 쓴다 */
+      border-bottom: 0;
+      text-decoration: underline;
+    }
+
+    /* hover 의 outline: 0 보다 뒤에 있어야 한다 */
+    &:focus {
+      outline: thin dotted;
+      outline: 5px auto -webkit-focus-ring-color;
+      outline-offset: -2px;
+    }
+  }
+
+  /* 목록 */
+  ::marker {
+    color: inherit;
+  }
+
+  /* 인용 (콜아웃 제외) */
+  blockquote:not([class^='prompt-']) {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    border-left: 5px solid var(--hux-quote-border);
+    color: var(--hux-quote-text);
+    font-size: 0.95em;
+    font-style: italic;
+
+    p {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  blockquote {
+    ol:last-child,
+    p:last-child,
+    ul:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* 인라인 코드: 글자색만 바꾸고 모양과 배경은 Chirpy 를 따른다 */
+  :not(.highlight):not(pre) > code:not(.filepath) {
+    color: var(--hux-code-text);
+  }
+
+  /* 코드 블록: 색과 모서리만 바꾸고 크기와 여백은 Chirpy 를 따른다 */
+  div.highlighter-rouge {
+    color: var(--hux-pre-text);
+    background-color: var(--hux-pre-bg);
+    box-shadow: var(--hux-pre-border) 0 0 0 1px;
+    border-radius: 3px;
+
+    /* Chirpy 의 1.2em 을 Chirpy 본문 크기(1.08rem, 1200px 부터 1.03rem) 기준으로 고정 */
+    margin-bottom: 1.296rem;
+
+    @media (min-width: 1200px) {
+      margin-bottom: 1.236rem;
+    }
+
+    .highlight {
+      color: var(--hux-pre-text);
+      background-color: transparent;
+      border-radius: 0;
+
+      > code {
+        color: inherit;
+      }
+    }
+  }
+
+  /* 구분선 */
+  hr {
+    height: 0;
+    box-sizing: content-box;
+    color: gray;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    border: 0;
+    border-top: 1px solid var(--hux-hr);
+    opacity: 1;
+  }
+
+  /* 아래 요소들의 Bootstrap 기본 규칙은 배포 빌드에서 purge 되므로 직접 준다 */
+  mark {
+    padding: 0.2em;
+    color: var(--hux-mark-text);
+    background-color: var(--hux-mark-bg);
+  }
+
+  abbr[title] {
+    cursor: help;
+    border-bottom: 1px dotted var(--hux-abbr-border);
+  }
+
+  small {
+    font-size: 85%;
+  }
+
+  sub,
+  sup {
+    position: relative;
+    font-size: 75%;
+    line-height: 0;
+    vertical-align: baseline;
+  }
+
+  sup {
+    top: -0.5em;
+  }
+
+  sub {
+    bottom: -0.25em;
+  }
+
+  dl {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+  dt,
+  dd {
+    line-height: 1.42857143;
+  }
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    margin-left: 0;
+    margin-bottom: 0;
+  }
+
+  /* HTML 로 직접 쓴 <pre> (코드 블록 안의 pre 제외) */
+  pre:not(.highlight pre) {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 10px;
+    padding: 6px 10px;
+    overflow: auto;
+    font-family: $hux-mono;
+    font-size: 13px;
+    line-height: 1.42857143;
+    color: var(--hux-pre-text);
+    word-break: break-all;
+    overflow-wrap: break-word;
+    background-color: var(--hux-pre-bg);
+    border: 1px solid var(--hux-pre-border);
+    border-radius: 3px;
+
+    code {
+      display: block;
+      padding: 0;
+      font-family: $hux-mono;
+      font-size: inherit;
+      word-break: break-all;
+      color: inherit;
+      white-space: pre;
+      overflow-wrap: normal;
+      background-color: transparent;
+      border-radius: 0;
+    }
+  }
+}

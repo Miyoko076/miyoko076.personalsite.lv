@@ -12,6 +12,9 @@
 {%- endif -%}
 ';
 
+/* Hux 본문 스타일 (포스트 본문 전용) → _sass/hux-body.scss */
+@use 'hux-body';
+
 /* append your custom style below */
 
 /* ============================================================
