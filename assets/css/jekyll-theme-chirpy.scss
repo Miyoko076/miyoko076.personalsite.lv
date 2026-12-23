@@ -320,7 +320,8 @@ body.has-sidebar #main-wrapper {
     /* 하단선: VISIBLE·HIDDEN 두 상태 모두 불투명으로 "살아있게" 한다.
        (base 의 FLOW 는 transparent) => VISIBLE↔HIDDEN 사이엔 색이 #414649 로
        동일해 변화가 없어 선이 계속 유지되고, FLOW(최상단)로 갈 때만 transparent
-       와의 차이로 페이드된다. Hux 다크모드 border 색(#414649) 계승, 두께 1px. */
+       와의 차이로 페이드된다. Hux 다크모드 border 색(#414649) 계승, 두께 1px.
+       다크일 때 색은 _javascript/modules/dark-reader.js 의 FIXES 에 있다. */
     border-bottom-color: #414649;
     /* 여기 transition 은 transform(여닫기 슬라이드) 만. VISIBLE↔HIDDEN 사이에선
        배경·하단선이 페이드되면 안 되고(선은 계속 살아있어야 함), 값도 서로 같아

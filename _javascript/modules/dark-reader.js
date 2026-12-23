@@ -24,6 +24,10 @@ const FIXES = {
     .hux-hero__meta { color: rgb(232 230 227 / 85%) !important; }
     .hux-hero__tag { color: #fff !important; border-color: rgb(255 255 255 / 60%) !important; }
 
+    /* 상단바 아래 선: 변환하면 베이지색이 되므로 코드 블록 테두리와 같은 색을 쓴다 */
+    body.hux-hidden #topbar-wrapper,
+    body.hux-visible #topbar-wrapper { border-bottom-color: #404447 !important; }
+
     /* 옅은 바탕: 변환하면 배경에 묻히므로 Chirpy 다크 색을 쓴다 */
     code.highlighter-rouge:not(.filepath) { background-color: rgb(255 255 255 / 5%) !important; }
     .table-wrapper tbody tr:nth-child(odd) { background-color: #252526 !important; }
