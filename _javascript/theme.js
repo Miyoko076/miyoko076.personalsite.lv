@@ -1,3 +1,5 @@
+import { toggleDarkReader } from './modules/dark-reader';
+
 /**
  *  A utility class that manages the site's theme mode.
  *
@@ -49,7 +51,9 @@ class Theme {
    *        - `domPersist`: Whether the theme is persisted in data attributes on the DOM.
    */
   static #apply(theme, { persist = false, domPersist = false } = {}) {
-    this.#root.dataset.bsTheme = theme;
+    /* CSS 는 항상 라이트로 두고, 다크는 Dark Reader 가 변환한다 */
+    this.#root.dataset.bsTheme = this.Mode.LIGHT;
+    toggleDarkReader(theme === this.Mode.DARK);
 
     if (persist) {
       localStorage.setItem(this.#storageKey, theme);
