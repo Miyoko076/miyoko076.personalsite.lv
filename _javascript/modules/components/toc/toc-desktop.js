@@ -8,7 +8,7 @@ export class TocDesktop {
     headingSelector: 'h2, h3, h4',
     orderedList: false,
     scrollSmooth: false,
-    headingsOffset: 16 * 2 // 2rem
+    headingsOffset: 52 // CSS 의 --hux-topbar-h 와 같은 값
   };
 
   static refresh() {

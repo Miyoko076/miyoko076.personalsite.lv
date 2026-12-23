@@ -129,7 +129,7 @@ body.has-sidebar #main-wrapper {
    Hux 스타일 헤더(topbar) 3상태 — 스크롤 방향 반응 (겹침 방식)
    ------------------------------------------------------------
    [설계]
-   - 헤더 자체 height 는 $topbar-height(48px) 고정.
+   - 헤더 자체 height 는 --hux-topbar-h 로 고정.
    - 헤더는 sticky top:0 을 기본으로, translateY 로 여닫는다.
        기본/등장:  translateY(0)      — 제자리(보임)
        숨김:       translateY(-100%)  — 자기 높이만큼 위로(사라짐)
@@ -144,7 +144,8 @@ body.has-sidebar #main-wrapper {
 
 /* --- 조정용 변수 (렌더 후 튜닝) --- */
 :root {
-  --hux-topbar-h: 3rem;          /* 헤더 높이 = Chirpy $topbar-height(48px) */
+  --hux-topbar-h: 52px;          /* 헤더 높이. hux-scroll.js, toc-desktop.js 와 같은 값 */
+  --hux-toc-gap: 20px;           /* 따라오는 목차와 헤더 사이의 간격 */
   --hux-header-z: 1050;          /* 헤더 z-index (TOC 보다 높아야 겹침 위로 옴) */
   --hux-header-anim: 0.3s ease;  /* 여닫기 트랜지션 (Hux 는 0.3s) */
 }
@@ -203,7 +204,7 @@ body.has-sidebar #main-wrapper {
         통일한다. topbar 겹침(navbar-over-banner)은 이후 전 구간 로직 통일 단계에서
         다시 설계한다.
      (padding-top:0 은 유지: topbar 가 absolute(흐름 밖)라 상단 자리확보가 불필요
-      하며, 남겨두면 히어로 위에 48px 빈 자리가 생긴다.) */
+      하며, 남겨두면 히어로 위에 그만큼 빈 자리가 생긴다.) */
   #main-wrapper.has-hero > .container {
     padding-top: 0;
   }
@@ -214,10 +215,10 @@ body.has-sidebar #main-wrapper {
            y=0 부터 깔리도록). 그런데 검색을 켜면 gem 이 본문(.row)과 히어로(우리
            JS)를 숨기고 #search-result-wrapper(container 직속)를 보이는데, topbar 는
            absolute(흐름 밖)라 이 검색 결과가 y=0 부터 시작해 topbar 뒤로 가려진다.
-     해결: 검색 결과가 보이는 상태(gem 이 .d-none 을 제거)에서만 topbar 높이(48px)
+     해결: 검색 결과가 보이는 상태(gem 이 .d-none 을 제거)에서만 topbar 높이
            만큼 위 여백을 준다. 결과 요소 자체에 margin-top 을 주어, 히어로 유무와
            무관하게 topbar 아래에서 시작하게 한다. (일반 포스트는 .container 의
-           padding-top:48px 가 살아있어 이 문제가 없다 → has-hero 한정.) */
+           padding-top 이 살아있어 이 문제가 없다 → has-hero 한정.) */
   #main-wrapper.has-hero #search-result-wrapper:not(.d-none) {
     margin-top: var(--hux-topbar-h);
   }
@@ -416,7 +417,7 @@ body.has-sidebar #main-wrapper {
      ------------------------------------------------------------
      [왜 nowrap 이 필요한가] 아래 search 폭 문제와 별개의 안전장치.
      경로가 길거나 폭이 애매할 때 breadcrumb 이 2줄로 줄바꿈되면 topbar 가
-     세로로 커진다(48→…). nowrap 으로 항상 1줄에 가두고, max-width 로 상한을
+     세로로 커진다. nowrap 으로 항상 1줄에 가두고, max-width 로 상한을
      둬 목차 버튼 자리를 침범하지 않게 한다. */
   #topbar #breadcrumb {
     width: auto;
@@ -442,6 +443,29 @@ body.has-sidebar #main-wrapper {
     max-width: 200px; /* = Chirpy $search-max-width */
     margin-right: 4rem;
   }
+}
+
+/* 고정된 목차·오른쪽 패널과 제목 이동 위치가 헤더에 가리지 않게 헤더 높이에 맞춘다.
+   목차의 margin-top 은 덮개(::before)가 커진 만큼 줄여 맨 위에서의 위치를 지킨다. */
+#toc-wrapper {
+  top: var(--hux-toc-gap);
+  max-height: calc(100vh - var(--hux-toc-gap));
+  margin-top: calc(5rem - var(--hux-topbar-h));
+
+  &::before {
+    height: var(--hux-topbar-h);
+  }
+}
+
+.access {
+  top: var(--hux-topbar-h);
+}
+
+h2,
+h3,
+h4,
+h5 {
+  scroll-margin-top: calc(var(--hux-topbar-h) + 0.5rem);
 }
 
 /* ============================================================

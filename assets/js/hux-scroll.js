@@ -19,9 +19,9 @@
   //   (진행 이력: xl=1200 테스트 → lg=850 확장 → 0 전 구간)
   var ACTIVE_MIN_WIDTH = 0;
 
-  // topbar 높이(px). Chirpy $topbar-height = 3rem, :root font-size 16px => 48px.
+  // topbar 높이(px). CSS 의 --hux-topbar-h 와 같은 값.
   // 헤더 방향 로직의 기준 높이로 사용(다음 단계).
-  var TOPBAR_HEIGHT = 48;
+  var TOPBAR_HEIGHT = 52;
 
   var ScrollController = {
     // ---- 런타임 상태 ----
@@ -90,7 +90,7 @@
       } else if (s.dir < 0) {
         // ── 위로 ──
         if (this.latched) {
-          // 48 지난 이력이 있으면: 숨김이든 보임이든 등장/유지
+          // 헤더높이를 지난 이력이 있으면: 숨김이든 보임이든 등장/유지
           next = 'VISIBLE';
         } else {
           // fresh (아직 안 지남): 등장 안 함
