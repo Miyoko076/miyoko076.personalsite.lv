@@ -25,6 +25,9 @@ const FIXES = {
     .hux-hero__meta { color: rgb(232 230 227 / 85%) !important; }
     .hux-hero__tag { color: #fff !important; border-color: rgb(255 255 255 / 60%) !important; }
 
+    /* 다크로 바꿀 때 상단바 글자색은 바탕과 함께 바로 바꾼다 */
+    #main-wrapper #topbar-wrapper :is(#breadcrumb, #breadcrumb a, #language-switch, .btn) { transition: none; }
+
     /* 상단바 바탕과 아래 선: 선은 코드 블록 테두리와 같은 색을 쓴다 */
     body.hux-hidden #topbar-wrapper,
     body.hux-visible #topbar-wrapper { background-color: rgb(25 28 29 / 90%) !important; border-bottom-color: #404447 !important; }
