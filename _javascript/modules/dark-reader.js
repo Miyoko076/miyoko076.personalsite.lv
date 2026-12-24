@@ -42,9 +42,20 @@ const FIXES = {
     #theme-switch .sun { color: #e8e6e3 !important; opacity: 0 !important; transform: translate(-110%, 110%) rotate(-90deg) !important; }
     body:not(.hux-hidden):not(.hux-visible) .has-hero #theme-switch .sun { color: #ffca44 !important; }
     #theme-switch .moon { color: #c9d4ff !important; opacity: 1 !important; transform: none !important; }
-    /* 로딩 중의 임시 스타일이 그림을 하얗게, 버튼 바탕을 어둡게 칠하지 않게 한다 */
-    #theme-switch { background-color: transparent !important; }
-    #theme-switch svg * { color: inherit !important; }
+
+    /* 로딩 중에 깔리는 임시 스타일 대신 완성된 색을 쓴다 */
+    :where(:root:has(.darkreader--fallback:not(:empty))) {
+      body:not(.hux-hidden, .hux-visible) #topbar-wrapper { background-color: transparent !important; border-color: transparent !important; }
+      #topbar, #topbar *, .hux-hero__inner, .hux-hero__inner * { background-color: transparent !important; }
+      #topbar *, .hux-hero__meta * { color: inherit !important; }
+      .content * { color: #e6dfd6 !important; }
+      .content :where(blockquote:not([class]) *) { color: var(--darkreader-text--hux-quote-text) !important; }
+      .content a { color: var(--darkreader-text--hux-link) !important; }
+      .content code.highlighter-rouge:not(.filepath) { color: var(--darkreader-text--hux-code-text) !important; }
+      .content hr { border-color: var(--darkreader-border--hux-hr) !important; }
+      #toc-wrapper *, article header span { color: #beb4a4 !important; border-color: #3d4346 !important; }
+      #toc-wrapper .panel-heading { color: #d3ccbf !important; }
+    }
 
     /* 옅은 바탕: 변환하면 배경에 묻히므로 Chirpy 다크 색을 쓴다 */
     code.highlighter-rouge:not(.filepath) { background-color: rgb(255 255 255 / 5%) !important; }
