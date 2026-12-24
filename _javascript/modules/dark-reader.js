@@ -19,6 +19,7 @@ const FIXES = {
     .hux-hero__meta a,
     #main-wrapper #topbar-wrapper #breadcrumb,
     #main-wrapper #topbar-wrapper #breadcrumb a,
+    #main-wrapper #topbar-wrapper #language-switch,
     #main-wrapper #topbar-wrapper .btn { color: #e8e6e3 !important; }
     .hux-hero__subtitle { color: rgb(232 230 227 / 90%) !important; }
     .hux-hero__meta { color: rgb(232 230 227 / 85%) !important; }
@@ -27,6 +28,18 @@ const FIXES = {
     /* 상단바 아래 선: 변환하면 베이지색이 되므로 코드 블록 테두리와 같은 색을 쓴다 */
     body.hux-hidden #topbar-wrapper,
     body.hux-visible #topbar-wrapper { border-bottom-color: #404447 !important; }
+
+    /* 언어 버튼: 원본의 다크 색 */
+    #language-switch button:hover { color: #64a6ff !important; }
+    #language-switch ul { background-color: #19191c !important; border-color: #333 !important; }
+    #language-switch a { color: #e3e3e3 !important; }
+    #language-switch a[aria-current] { color: #5eabff !important; }
+    #language-switch a:is(:hover, [aria-current]) { background-color: rgb(11 77 244 / 12%) !important; }
+
+    /* 라이트·다크 버튼: 해가 지고 달이 뜬 모양 */
+    #theme-switch:hover { background-color: #444950 !important; }
+    #theme-switch .sun { color: #ffc83d !important; opacity: 0 !important; transform: translate(-110%, 110%) rotate(-90deg) !important; }
+    #theme-switch .moon { color: #c9d4ff !important; opacity: 1 !important; transform: none !important; }
 
     /* 옅은 바탕: 변환하면 배경에 묻히므로 Chirpy 다크 색을 쓴다 */
     code.highlighter-rouge:not(.filepath) { background-color: rgb(255 255 255 / 5%) !important; }

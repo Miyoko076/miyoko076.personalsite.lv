@@ -1,0 +1,101 @@
+/* 언어 버튼 (상단바 오른쪽, 라이트·다크 버튼 왼쪽). 마우스를 올리면 메뉴가 열린다.
+   원본: webforJ 문서 (MIT, 385c6cd) docs/src/css/_navbar.scss + Docusaurus 기본 언어 메뉴
+   https://github.com/webforj/webforj-documentation
+   다크일 때 색은 _javascript/modules/dark-reader.js 의 FIXES 에 있다. */
+
+$ease: cubic-bezier(0.08, 0.52, 0.52, 1);
+
+#language-switch {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.25rem 0.75rem;
+
+  button {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: var(--topbar-text-size); /* 원본은 0.925rem */
+    font-weight: 500;
+    line-height: 1.65;
+    transition: color 0.2s $ease;
+
+    &:hover {
+      color: #64a6ff;
+    }
+
+    /* 화살표 */
+    &::after {
+      content: '';
+      display: inline-block;
+      position: relative;
+      top: 2px;
+      margin-left: 0.3em;
+      border: solid transparent;
+      border-width: 0.4em 0.4em 0;
+      border-top-color: currentColor;
+      transform: translateY(-50%);
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    margin-right: 5px;
+    vertical-align: text-bottom;
+    fill: currentColor;
+  }
+
+  ul {
+    position: absolute;
+    top: calc(100% + 0.05rem);
+    right: 0;
+    overflow-y: auto;
+    min-width: 10rem;
+    max-height: 80vh;
+    margin: 0;
+    padding: 0.5rem;
+    border: 1px solid #dedede;
+    border-radius: 0.4rem;
+    background-color: #f7f7f8;
+    box-shadow: 0 5px 40px rgb(0 0 0 / 20%);
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: 0.2s $ease;
+    transition-property: opacity, transform, visibility;
+  }
+
+  /* 상단바가 숨으면 메뉴도 닫는다 */
+  body:not(.hux-hidden) &:hover ul {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-1px);
+  }
+
+  a {
+    display: block;
+    margin-top: 0.2rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: #1c1e21;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.65;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-current] {
+      background-color: rgb(11 77 244 / 12%);
+    }
+
+    &[aria-current] {
+      color: #0029d3;
+    }
+  }
+}

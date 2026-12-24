@@ -1,0 +1,48 @@
+/* 라이트·다크 버튼 (상단바 오른쪽 끝)
+   지금 모드를 보여 준다. 해는 왼쪽 아래로 지고, 달은 오른쪽 아래에서 뜬다.
+   원본: webforJ 문서 (MIT, 385c6cd) docs/src/css/_navbar.scss + Docusaurus 기본 토글
+   https://github.com/webforj/webforj-documentation
+   다크일 때 모양은 _javascript/modules/dark-reader.js 의 FIXES 에 있다. */
+
+#theme-switch {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  transition: background-color 200ms;
+
+  &:hover {
+    background-color: #444950;
+  }
+
+  svg {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1),
+        opacity 0.35s ease;
+    }
+  }
+
+  .sun {
+    color: #ffc83d;
+  }
+
+  .moon {
+    color: #c9d4ff;
+    opacity: 0;
+    transform: translate(110%, 110%) rotate(90deg);
+  }
+}

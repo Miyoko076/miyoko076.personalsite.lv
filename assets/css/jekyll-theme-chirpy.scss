@@ -15,6 +15,10 @@
 /* Hux 본문 스타일 (포스트 본문 전용) → _sass/hux-body.scss */
 @use 'hux-body';
 
+/* 상단바의 언어 버튼, 라이트·다크 버튼 → _sass/ */
+@use 'language-switch';
+@use 'theme-switch';
+
 /* append your custom style below */
 
 /* ============================================================
@@ -145,6 +149,10 @@ body.has-sidebar #main-wrapper {
 /* --- 조정용 변수 (렌더 후 튜닝) --- */
 :root {
   --hux-topbar-h: 52px;          /* 헤더 높이. hux-scroll.js, toc-desktop.js 와 같은 값 */
+  --topbar-title-size: 1.5rem;   /* 상단바 블로그 제목 글자 */
+  --topbar-text-size: 1rem;      /* 상단바 카테고리·언어 글자 */
+  --topbar-left-min: 17px;       /* 상단바 제목의 왼쪽 간격, 좁은 창 (본문 최소 여백 12px + 5px) */
+  --topbar-left-max: 20px;       /* 상단바 제목의 왼쪽 간격, 넓은 창 */
   --hux-toc-gap: 20px;           /* 따라오는 목차와 헤더 사이의 간격 */
   --hux-header-z: 1050;          /* 헤더 z-index (TOC 보다 높아야 겹침 위로 옴) */
   --hux-header-anim: 0.3s ease;  /* 여닫기 트랜지션 (Hux 는 0.3s) */
@@ -209,20 +217,6 @@ body.has-sidebar #main-wrapper {
     padding-top: 0;
   }
 
-  /* [히어로 페이지 · 검색 결과 표시 시] topbar 높이만큼 상단 자리 복구.
-     ------------------------------------------------------------
-     문제: 위에서 has-hero 는 상단 자리확보 padding 을 0 으로 없앤다(히어로가
-           y=0 부터 깔리도록). 그런데 검색을 켜면 gem 이 본문(.row)과 히어로(우리
-           JS)를 숨기고 #search-result-wrapper(container 직속)를 보이는데, topbar 는
-           absolute(흐름 밖)라 이 검색 결과가 y=0 부터 시작해 topbar 뒤로 가려진다.
-     해결: 검색 결과가 보이는 상태(gem 이 .d-none 을 제거)에서만 topbar 높이
-           만큼 위 여백을 준다. 결과 요소 자체에 margin-top 을 주어, 히어로 유무와
-           무관하게 topbar 아래에서 시작하게 한다. (일반 포스트는 .container 의
-           padding-top 이 살아있어 이 문제가 없다 → has-hero 한정.) */
-  #main-wrapper.has-hero #search-result-wrapper:not(.d-none) {
-    margin-top: var(--hux-topbar-h);
-  }
-
   /* [기본 상태 FLOW] 클래스 없음 — position: absolute
      Hux navbar-custom 기본(absolute; 스크롤하면 본문따라 사라짐)과 동일.
      흐름 밖이라 본문을 밀지 않고, .container(relative) 최상단에 얹혀
@@ -284,6 +278,7 @@ body.has-sidebar #main-wrapper {
   }
   #main-wrapper #topbar-wrapper #breadcrumb,
   #main-wrapper #topbar-wrapper #breadcrumb a,
+  #main-wrapper #topbar-wrapper #language-switch,
   #main-wrapper #topbar-wrapper .btn {
     color: #e8e6e3;
     /* 글자색도 topbar 배경과 같은 시간 동안 페이드 (툭 튀지 않게) */
@@ -391,7 +386,7 @@ body.has-sidebar #main-wrapper {
      해결: 활성 구간(≥lg) 전체에서
            · breadcrumb 의 65% 강제를 풀어 내용 크기만 차지하게 한다
              (=xl 기본과 동일 → 목차버튼이 breadcrumb 바로 옆에 고정).
-           · search 의 우측 마진을 xl 값(4rem)으로 통일한다.
+           · search 의 우측 마진을 언어 버튼과의 간격(0.5rem)으로 통일한다.
      ------------------------------------------------------------ */
   /* [topbar 좌우 패딩 고정] 992 경계에서 topbar 가 흔들리지 않게 한다.
      ------------------------------------------------------------
@@ -407,7 +402,8 @@ body.has-sidebar #main-wrapper {
            들어와 히어로 위에서도 자연스럽다.)
      [!important 이유] Bootstrap 유틸리티(px-lg-3)는 !important 라, 992 이상에서
            우리 non-important 규칙을 이겨버린다. 전 구간을 우리가 단일 통제하려면
-           여기서도 !important 로 맞춰야 한다(값 변경 시 이 한 곳만 고치면 됨). */
+           여기서도 !important 로 맞춰야 한다(값 변경 시 이 한 곳만 고치면 됨.
+           글 페이지의 왼쪽만 --topbar-left-min, max 가 정한다). */
   #topbar {
     padding-left: 1rem !important;
     padding-right: 1rem !important;
@@ -421,12 +417,20 @@ body.has-sidebar #main-wrapper {
      세로로 커진다. nowrap 으로 항상 1줄에 가두고, max-width 로 상한을
      둬 목차 버튼 자리를 침범하지 않게 한다. */
   #topbar #breadcrumb {
+    font-size: var(--topbar-text-size);
     width: auto;
     max-width: 60%;
+    margin-right: auto; /* 나머지는 오른쪽 끝으로 */
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     word-break: keep-all;
+  }
+
+  /* 글 페이지의 블로그 제목. 로고가 없으므로 글자를 키워 로고처럼 보이게 한다 */
+  #topbar .blog-title {
+    font-size: var(--topbar-title-size);
+    font-weight: 700;
   }
 
   /* search: 폭을 전 구간에서 항상 제한한다(핵심 수정).
@@ -442,7 +446,7 @@ body.has-sidebar #main-wrapper {
        display:none 이라 무해하고, 아이콘 탭으로 펼칠 때만 gem 이 표시한다.) */
   #topbar search#search {
     max-width: 200px; /* = Chirpy $search-max-width */
-    margin-right: 4rem;
+    margin-right: 0.5rem;
   }
 }
 
@@ -537,8 +541,8 @@ h5 {
 
   /* 검색바 우측 마진·폭 리셋.
      ------------------------------------------------------------
-     · margin-right: 위(전 구간) 블록의 4rem 은 데스크톱에서 검색바를 우측 끝에서
-       안쪽으로 들이는 튜닝. 모바일 펼침 검색바를 밀어 좁히므로 0 으로 되돌린다.
+     · margin-right: 위(전 구간) 블록의 0.5rem 은 언어 버튼과의 간격. 모바일에서
+       펼칠 때는 언어 버튼을 숨기므로 0 으로 되돌린다.
      · max-width: 위 블록의 200px 는 사각지대 방지용(데스크톱 검색바 폭 고정).
        모바일에선 🔍 아이콘 탭 시 gem 이 #search 를 전체폭(width:100%)으로 펼치는데,
        200px 상한이 남아 있으면 펼침이 200px 에 갇힌다. => none 으로 풀어 전체폭
@@ -546,6 +550,11 @@ h5 {
   #topbar search#search {
     margin-right: 0;
     max-width: none;
+  }
+
+  /* 검색바를 펼친 동안에는 언어·테마 버튼을 숨긴다 */
+  #search.d-flex ~ :is(#language-switch, #theme-switch) {
+    display: none;
   }
 }
 
@@ -852,6 +861,19 @@ body:not(.has-sidebar) {
       calc((100cqi - var(--body-margin-start)) * var(--body-margin-rate)),
       var(--body-margin-max)
     ) !important;
+  }
+
+  /* 상단바 제목: 히어로 제목을 따라 움직이되 --topbar-left-min ~ max 안에서만 */
+  #topbar {
+    padding-left: clamp(
+      var(--topbar-left-min),
+      (100cqi - var(--body-margin-start)) * var(--body-margin-rate),
+      var(--topbar-left-max)
+    ) !important;
+
+    #breadcrumb {
+      padding-left: 0;
+    }
   }
 }
 
