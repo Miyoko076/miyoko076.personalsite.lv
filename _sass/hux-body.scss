@@ -168,17 +168,6 @@ $hux-mono: Menlo, Monaco, Consolas, 'Courier New', monospace;
   line-height: 1.7;
   color: var(--hux-text);
   -webkit-font-smoothing: auto;
-  margin-top: 0;
-
-  /* 첫 요소의 위 여백이 .content 여백과 합쳐지지 않게 막는다 */
-  &::before {
-    content: '';
-    display: table;
-  }
-
-  @media (min-width: 768px) {
-    margin-top: 20px;
-  }
 
   ::selection {
     color: var(--hux-selection-text);
