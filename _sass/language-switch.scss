@@ -22,7 +22,7 @@ $ease: cubic-bezier(0.08, 0.52, 0.52, 1);
     transition: color 0.2s $ease;
 
     &:hover {
-      color: #64a6ff;
+      color: #0085a1; /* Hux 상단바의 링크 색 */
     }
 
     /* 화살표 */

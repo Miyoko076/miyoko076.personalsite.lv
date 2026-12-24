@@ -158,22 +158,18 @@ body.has-sidebar #main-wrapper {
   --hux-header-anim: 0.3s ease;  /* 여닫기 트랜지션 (Hux 는 0.3s) */
 }
 
-/* [topbar 배경 불투명도 상향] gem 기본은 다크 64% / 라이트 70% 로 꽤 투명하다.
-   Hux 원본의 is-fixed 는 90%(fade(white,90%)) 였으므로, 색조는 gem 것을 유지하고
-   알파만 90% 로 올린다. Chirpy 의 세 테마 셀렉터를 모두 커버:
-   명시적 dark / 명시적 light / 시스템 자동(data-mode 없음). */
-:root[data-mode='dark'] {
-  --topbar-bg: rgb(27 27 30 / 90%);
-}
-:root[data-mode='light'] {
+/* [상단바 색] Hux 의 is-fixed 와 같은 흰 바탕 90% + 짙은 글자.
+   다크일 때 색은 _javascript/modules/dark-reader.js 의 FIXES 에 있다. */
+:root[data-bs-theme='light'],
+:root:not([data-bs-theme]) {
   --topbar-bg: rgb(255 255 255 / 90%);
-}
-:root:not([data-mode]) {
-  --topbar-bg: rgb(255 255 255 / 90%); /* 시스템 라이트 기본 */
+  --topbar-text-color: #404040;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-mode]) {
-    --topbar-bg: rgb(27 27 30 / 90%);  /* 시스템 다크 */
+  /* JS 가 꺼져 있어 시스템 다크를 따를 때 */
+  :root:not([data-bs-theme]) {
+    --topbar-bg: rgb(27 27 30 / 90%);
+    --topbar-text-color: #e8e6e3;
   }
 }
 
@@ -261,28 +257,56 @@ body.has-sidebar #main-wrapper {
     transition: none !important;
   }
 
-  /* [FLOW(최상단)] topbar 배경 투명 + 글자 흰색.
-     Hux navbar-custom 기본(background:none; color:white)에 대응.
-     => (히어로 페이지) 배경 이미지가 비치고 흰 글씨가 얹힌다.
-        (히어로 없는 페이지) 뒤 페이지 배경이 비치며, VISIBLE→FLOW 로 돌아올 때
-        배경이 불투명→투명 페이드되어 히어로 페이지와 동일한 전환을 얻는다.
+  /* [FLOW(최상단)] topbar 배경 투명. VISIBLE→FLOW 로 돌아올 때 불투명→투명 페이드된다.
      주의: FLOW 는 body 에 hux-* 클래스가 없는 상태. :not() 으로 FLOW 에만
      한정한다. (이 한정이 없으면 HIDDEN 으로 재숨김될 때도 투명해져서
-     "배경이 사라지는" 것처럼 보인다.) hux-visible 등장 시엔 아래에서 불투명 복원.
-     [변경] 히어로 유무와 무관하게 동일 효과를 주기 위해 .has-hero 조건을 뺐다. */
-  /* [글자색 2026-12-18] 흰색(#fff) 대신 #e8e6e3. Dark Reader 가 다크(밝기 100)에서
-     흰 글자를 바꾸는 색으로, 히어로 제목·부제·작성자 줄과 같다(사용자 요청). */
+     "배경이 사라지는" 것처럼 보인다.) hux-visible 등장 시엔 아래에서 불투명 복원. */
   body:not(.hux-hidden):not(.hux-visible) #main-wrapper #topbar-wrapper {
     background-color: transparent;
-    color: #e8e6e3;
   }
+
+  /* [FLOW + 히어로] 이미지 위에 얹히므로 히어로 제목·부제와 같은 밝은 글자(#e8e6e3).
+     마우스를 올렸을 때도 어두운 바탕에 맞는 색을 쓴다. */
+  body:not(.hux-hidden):not(.hux-visible) .has-hero #topbar-wrapper {
+    --topbar-text-color: #e8e6e3;
+
+    #breadcrumb a:hover {
+      color: #d2603a !important;
+      border-bottom-color: #d2603a;
+    }
+
+    #language-switch button:hover {
+      color: #64a6ff;
+    }
+
+    #theme-switch:hover {
+      background-color: #444950;
+    }
+
+    #theme-switch .sun {
+      color: #ffca44;
+      stroke-width: 0;
+
+      circle {
+        fill: currentColor;
+        stroke-width: 16;
+      }
+    }
+  }
+
   #main-wrapper #topbar-wrapper #breadcrumb,
   #main-wrapper #topbar-wrapper #breadcrumb a,
   #main-wrapper #topbar-wrapper #language-switch,
   #main-wrapper #topbar-wrapper .btn {
-    color: #e8e6e3;
+    color: var(--topbar-text-color);
     /* 글자색도 topbar 배경과 같은 시간 동안 페이드 (툭 튀지 않게) */
     transition: color var(--hux-header-anim);
+  }
+
+  /* 마우스를 올린 링크 (Hux 상단바와 같은 색) */
+  #topbar #breadcrumb a:hover {
+    color: #0085a1 !important;
+    border-bottom-color: #0085a1;
   }
 
   /* [숨김 / 등장 공통] position: fixed 로 전환 (화면 기준 고정)
@@ -313,11 +337,10 @@ body.has-sidebar #main-wrapper {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     /* 하단선: VISIBLE·HIDDEN 두 상태 모두 불투명으로 "살아있게" 한다.
-       (base 의 FLOW 는 transparent) => VISIBLE↔HIDDEN 사이엔 색이 #414649 로
-       동일해 변화가 없어 선이 계속 유지되고, FLOW(최상단)로 갈 때만 transparent
-       와의 차이로 페이드된다. Hux 다크모드 border 색(#414649) 계승, 두께 1px.
-       다크일 때 색은 _javascript/modules/dark-reader.js 의 FIXES 에 있다. */
-    border-bottom-color: #414649;
+       (base 의 FLOW 는 transparent) => VISIBLE↔HIDDEN 사이엔 색이 같아
+       선이 계속 유지되고, FLOW(최상단)로 갈 때만 transparent 와의 차이로
+       페이드된다. Hux 의 is-fixed 와 같은 색, 두께 1px. */
+    border-bottom-color: #f2f2f2;
     /* 여기 transition 은 transform(여닫기 슬라이드) 만. VISIBLE↔HIDDEN 사이에선
        배경·하단선이 페이드되면 안 되고(선은 계속 살아있어야 함), 값도 서로 같아
        변화가 없다. 배경/하단선 페이드는 FLOW(최상단)로 갈 때만 필요하며, 그건
@@ -331,17 +354,13 @@ body.has-sidebar #main-wrapper {
   }
 
   /* [등장] translateY(100%) = 아래로 내려와 top:0 위치에 나타남 (부드럽게)
-     하단선 색은 위 공통 규칙(#414649)에서 지정 — VISIBLE·HIDDEN 공통이라 여기선
+     하단선 색은 위 공통 규칙에서 지정 — VISIBLE·HIDDEN 공통이라 여기선
      transform 만 담당한다. */
   body.hux-visible #topbar-wrapper {
     transform: translateY(100%);
   }
 
-  /* [등장(VISIBLE)] 배경을 불투명으로 되돌린다.
-     글자색은 흰색을 유지 — Hux 다크모드처럼 최상단/등장 모두 밝은 글씨라
-     상태 전환 시 글자색 간극이 생기지 않는다. (배경만 투명 <-> 불투명)
-     [변경] 히어로 유무와 무관하게 동일 효과를 위해 .has-hero 조건을 뺐다.
-     이로써 히어로 없는 페이지도 FLOW(투명)↔VISIBLE(불투명) 배경 페이드가 성립한다. */
+  /* [등장(VISIBLE)] 배경을 불투명으로 되돌린다. */
   body.hux-visible #main-wrapper #topbar-wrapper {
     background-color: var(--topbar-bg);
   }
@@ -418,6 +437,7 @@ body.has-sidebar #main-wrapper {
      둬 목차 버튼 자리를 침범하지 않게 한다. */
   #topbar #breadcrumb {
     font-size: var(--topbar-text-size);
+    font-weight: 500; /* 오른쪽 언어 버튼과 같은 굵기 */
     width: auto;
     max-width: 60%;
     margin-right: auto; /* 나머지는 오른쪽 끝으로 */

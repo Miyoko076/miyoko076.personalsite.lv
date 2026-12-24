@@ -14,7 +14,7 @@ const FIXES = {
   ignoreCSSUrl: ['fonts.googleapis.com', 'fontawesome', 'tocbot', 'loading-attribute-polyfill', 'glightbox'],
   ignoreInlineStyle: [DIAGRAM, `${DIAGRAM} *`],
   css: `
-    /* 히어로와 상단바: 라이트와 같은 색 (jekyll-theme-chirpy.scss 의 값) */
+    /* 히어로와 상단바 글자: 라이트의 히어로와 같은 색 (jekyll-theme-chirpy.scss 의 값) */
     .hux-hero__title,
     .hux-hero__meta a,
     #main-wrapper #topbar-wrapper #breadcrumb,
@@ -25,9 +25,10 @@ const FIXES = {
     .hux-hero__meta { color: rgb(232 230 227 / 85%) !important; }
     .hux-hero__tag { color: #fff !important; border-color: rgb(255 255 255 / 60%) !important; }
 
-    /* 상단바 아래 선: 변환하면 베이지색이 되므로 코드 블록 테두리와 같은 색을 쓴다 */
+    /* 상단바 바탕과 아래 선: 선은 코드 블록 테두리와 같은 색을 쓴다 */
     body.hux-hidden #topbar-wrapper,
-    body.hux-visible #topbar-wrapper { border-bottom-color: #404447 !important; }
+    body.hux-visible #topbar-wrapper { background-color: rgb(25 28 29 / 90%) !important; border-bottom-color: #404447 !important; }
+    #topbar #breadcrumb a:hover { border-bottom-color: #aa4826 !important; }
 
     /* 언어 버튼: 원본의 다크 색 */
     #language-switch button:hover { color: #64a6ff !important; }
@@ -36,9 +37,10 @@ const FIXES = {
     #language-switch a[aria-current] { color: #5eabff !important; }
     #language-switch a:is(:hover, [aria-current]) { background-color: rgb(11 77 244 / 12%) !important; }
 
-    /* 라이트·다크 버튼: 해가 지고 달이 뜬 모양 */
+    /* 라이트·다크 버튼: 해가 지고 달이 뜬 모양. 전환 중의 해는 맨 위 히어로에서만 노랗다 */
     #theme-switch:hover { background-color: #444950 !important; }
-    #theme-switch .sun { color: #ffc83d !important; opacity: 0 !important; transform: translate(-110%, 110%) rotate(-90deg) !important; }
+    #theme-switch .sun { color: #e8e6e3 !important; opacity: 0 !important; transform: translate(-110%, 110%) rotate(-90deg) !important; }
+    body:not(.hux-hidden):not(.hux-visible) .has-hero #theme-switch .sun { color: #ffca44 !important; }
     #theme-switch .moon { color: #c9d4ff !important; opacity: 1 !important; transform: none !important; }
 
     /* 옅은 바탕: 변환하면 배경에 묻히므로 Chirpy 다크 색을 쓴다 */
