@@ -16,8 +16,7 @@ timezone: Asia/Seoul
 
 title: Miyoko # the main title
 
-tagline: 기록하고, 정리하고, 남긴다 # it will display as the subtitle
-
+tagline: 목적을 위한 목표를, 목표를 위한 과정을, 과정을 위한 행동을
 description: >- # used by seo meta and the atom feed
   Notion에서 쓰고 Jekyll로 남기는 개인 블로그.
 

@@ -129,6 +129,22 @@ body.has-sidebar #main-wrapper {
   }
 }
 
+/* 창을 줄이는 동안 소개 문구가 4줄로 접히지 않게 오른쪽 여백을 없앤다 (gem 기본 1.25rem) */
+#sidebar .profile-wrapper {
+  padding-right: 0;
+}
+
+#sidebar .site-subtitle {
+  font-size: 87.5%; /* gem 기본 95%. 문구가 두 줄에 들어가게 줄인다 */
+  text-wrap: balance; /* 좁은 창: 두 줄 길이를 똑같이 (… 위 / 한 과정을 …) */
+
+  @media (min-width: 1650px) {
+    max-width: 15em;
+    text-wrap: wrap; /* 넓은 창: 낱말 단위로 줄바꿈 (… 위한 / 과정을 …) */
+    word-break: keep-all;
+  }
+}
+
 /* ============================================================
    Hux 스타일 헤더(topbar) 3상태 — 스크롤 방향 반응 (겹침 방식)
    ------------------------------------------------------------
