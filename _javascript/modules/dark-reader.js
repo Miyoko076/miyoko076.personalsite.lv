@@ -46,6 +46,10 @@ const FIXES = {
     body:not(.hux-hidden):not(.hux-visible) .has-hero #theme-switch .sun { color: #ffca44 !important; }
     #theme-switch .moon { color: #c9d4ff !important; opacity: 1 !important; transform: none !important; }
 
+    /* 카테고리 상자: Bootstrap 색은 늦게 변환되므로 바탕과 함께 바로 바꾼다 */
+    .card.categories, .categories .list-group-item { background-color: transparent !important; }
+    .categories .list-group-item { border-color: #43494c !important; }
+
     /* 로딩 중에 깔리는 임시 스타일 대신 완성된 색을 쓴다 */
     :where(:root:has(.darkreader--fallback:not(:empty))) {
       body:not(.hux-hidden, .hux-visible) #topbar-wrapper { background-color: transparent !important; border-color: transparent !important; }
