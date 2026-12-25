@@ -25,8 +25,8 @@ const FIXES = {
     .hux-hero__meta { color: rgb(232 230 227 / 85%) !important; }
     .hux-hero__tag { color: #fff !important; border-color: rgb(255 255 255 / 60%) !important; }
 
-    /* 다크로 바꿀 때 상단바 글자색은 바탕과 함께 바로 바꾼다 */
-    #main-wrapper #topbar-wrapper :is(#breadcrumb, #breadcrumb a, #language-switch, .btn) { transition: none; }
+    /* 다크로 바꿀 때 상단바 글자색과 버튼 뒤 동그라미는 바탕과 함께 바로 바꾼다 */
+    #main-wrapper #topbar-wrapper :is(#breadcrumb, #breadcrumb a, #language-switch, #theme-switch, .btn) { transition: none; }
 
     /* 상단바 바탕과 아래 선: 선은 코드 블록 테두리와 같은 색을 쓴다 */
     body.hux-hidden #topbar-wrapper,
@@ -40,9 +40,9 @@ const FIXES = {
     #language-switch a[aria-current] { color: #5eabff !important; }
     #language-switch a:is(:hover, [aria-current]) { background-color: rgb(11 77 244 / 12%) !important; }
 
-    /* 라이트·다크 버튼: 해가 지고 달이 뜬 모양. 전환 중의 해는 맨 위 히어로에서만 노랗다 */
+    /* 라이트·다크 버튼: 해가 지고 달이 뜬 모양. 전환 중의 해는 색을 바로 바꾸고, 맨 위 히어로에서만 노랗다 */
     #theme-switch:hover { background-color: #444950 !important; }
-    #theme-switch .sun { color: #e8e6e3 !important; opacity: 0 !important; transform: translate(-110%, 110%) rotate(-90deg) !important; }
+    #theme-switch .sun { color: #e8e6e3 !important; opacity: 0 !important; transform: translate(-110%, 110%) rotate(-90deg) !important; transition-property: transform, opacity; }
     body:not(.hux-hidden):not(.hux-visible) .has-hero #theme-switch .sun { color: #ffca44 !important; }
     #theme-switch .moon { color: #c9d4ff !important; opacity: 1 !important; transform: none !important; }
 
