@@ -87,7 +87,8 @@ pageviews:
 #     light — Use the light color scheme
 #     dark — Use the dark color scheme
 #
-theme_mode: # [light | dark]
+# light 는 왼쪽 메뉴의 버튼만 없앤다. 전환은 상단바 버튼이 한다
+theme_mode: light # [light | dark]
 
 # The CDN endpoint for media resources.
 # Notice that once it is assigned, the CDN url

@@ -76,7 +76,8 @@ class Theme {
   }
 
   /** @type {boolean} Whether the current page allows theme toggling. */
-  static isToggleable = this.#domTheme === null;
+  /* 다크는 Dark Reader 가 만들므로 theme_mode 가 light 여도 전환할 수 있다 */
+  static isToggleable = this.#domTheme !== this.Mode.DARK;
 
   static eventId = 'theme-updated';
 

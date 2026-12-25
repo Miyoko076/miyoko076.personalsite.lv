@@ -14,7 +14,7 @@ const activeMode = Theme.isSystemTheme
   : Theme.resolvedTheme;
 
 export function modeWatcher() {
-  if (!Theme.isToggleable) {
+  if (!dropdown) {
     return;
   }
 
