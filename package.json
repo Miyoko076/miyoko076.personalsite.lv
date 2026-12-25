@@ -18,7 +18,7 @@
     "build": "concurrently npm:build:*",
     "build:css": "node purgecss.js",
     "build:js": "rollup -c --bundleConfigAsCjs --environment BUILD:production",
-    "dev:netlify": "concurrently -k -n jekyll,js -c blue,green \"bundle exec jekyll serve --port 4000\" \"npm run wait:jekyll && npm run watch:js\"",
+    "dev:vercel": "concurrently -k -n jekyll,js -c blue,green \"bundle exec jekyll serve --port 4000\" \"npm run wait:jekyll && npm run watch:js\"",
     "wait:jekyll": "curl -s --out-null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:4000",
     "watch:js": "rollup -c --bundleConfigAsCjs -w --watch.onEnd \"echo ──────────────────────── ⬥ Initial JS build completed\"",
     "lint:js": "eslint",

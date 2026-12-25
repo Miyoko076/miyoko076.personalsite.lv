@@ -22,7 +22,7 @@ description: >- # used by seo meta and the atom feed
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://miyoko076.netlify.app"
+url: "https://miyoko076.personalblog.lv"
 
 github:
   username: Miyoko076 # change to your GitHub username
@@ -227,7 +227,6 @@ exclude:
   - "package*.json"
   - node_modules
   - _javascript
-  - netlify
 
 jekyll-archives:
   enabled: [categories, tags]
