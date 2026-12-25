@@ -145,6 +145,14 @@ body.has-sidebar #main-wrapper {
   }
 }
 
+/* 모드 버튼을 누를 때 왼쪽 메뉴와 인기 태그도 바탕과 함께 바로 바꾼다 */
+body:has(#theme-switch:hover) {
+  #sidebar :is(.nav-link, .sidebar-bottom a),
+  #panel-wrapper .post-tag {
+    transition: none;
+  }
+}
+
 /* ============================================================
    Hux 스타일 헤더(topbar) 3상태 — 스크롤 방향 반응 (겹침 방식)
    ------------------------------------------------------------
