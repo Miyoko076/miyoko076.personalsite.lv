@@ -227,6 +227,8 @@ exclude:
   - "package*.json"
   - node_modules
   - _javascript
+  - vendor
+  - vercel.json
 
 jekyll-archives:
   enabled: [categories, tags]

@@ -5,6 +5,7 @@ vendor
 # Jekyll cache
 .jekyll-cache
 .jekyll-metadata
+.sass-cache
 _site
 
 # RubyGems
@@ -23,6 +24,11 @@ node_modules
 # Misc
 _sass/vendors
 assets/js/dist
+
+# Vercel
+.vercel
+.env
+public
 
 # Hidden system files
 *~
