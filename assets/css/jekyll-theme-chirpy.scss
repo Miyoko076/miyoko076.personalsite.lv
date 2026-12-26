@@ -306,16 +306,6 @@ body:has(#theme-switch:hover) {
     #theme-switch:hover {
       background-color: #444950;
     }
-
-    #theme-switch .sun {
-      color: #ffca44;
-      stroke-width: 0;
-
-      circle {
-        fill: currentColor;
-        stroke-width: 16;
-      }
-    }
   }
 
   #main-wrapper #topbar-wrapper #breadcrumb,

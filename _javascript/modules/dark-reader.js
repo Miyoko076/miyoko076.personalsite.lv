@@ -40,11 +40,10 @@ const FIXES = {
     #language-switch a[aria-current] { color: #5eabff !important; }
     #language-switch a:is(:hover, [aria-current]) { background-color: rgb(11 77 244 / 12%) !important; }
 
-    /* 라이트·다크 버튼: 해가 지고 달이 뜬 모양. 전환 중의 해는 색을 바로 바꾸고, 맨 위 히어로에서만 노랗다 */
+    /* 라이트·다크 버튼: 전환 중의 해는 색을 바로 바꾼다 */
     #theme-switch:hover { background-color: #444950 !important; }
-    #theme-switch .sun { color: #e8e6e3 !important; opacity: 0 !important; transform: translate(-110%, 110%) rotate(-90deg) !important; transition-property: transform, opacity; }
-    body:not(.hux-hidden):not(.hux-visible) .has-hero #theme-switch .sun { color: #ffca44 !important; }
-    #theme-switch .moon { color: #c9d4ff !important; opacity: 1 !important; transform: none !important; }
+    #theme-switch .sun { color: #e8e6e3 !important; transition-property: transform, opacity; }
+    #theme-switch .moon { color: #c9d4ff !important; }
 
     /* 카테고리 상자: Bootstrap 색은 늦게 변환되므로 바탕과 함께 바로 바꾼다 */
     .card.categories, .categories .list-group-item { background-color: transparent !important; }
@@ -101,6 +100,7 @@ export function toggleDarkReader(dark) {
   }
 
   enabled = dark;
+  document.documentElement.toggleAttribute('data-dark', dark); // 해·달 버튼의 모양
 
   if (dark) {
     enable(OPTIONS, FIXES);

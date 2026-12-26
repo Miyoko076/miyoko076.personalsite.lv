@@ -2,7 +2,7 @@
    지금 모드를 보여 준다. 해는 왼쪽 아래로 지고, 달은 오른쪽 아래에서 뜬다.
    원본: webforJ 문서 (MIT, 385c6cd) docs/src/css/_navbar.scss + Docusaurus 기본 토글
    https://github.com/webforj/webforj-documentation
-   다크일 때 모양은 _javascript/modules/dark-reader.js 의 FIXES 에 있다. */
+   다크일 때 색은 _javascript/modules/dark-reader.js 의 FIXES 에 있다. */
 
 #theme-switch {
   position: relative;
@@ -21,6 +21,10 @@
 
   &:hover {
     background-color: #ebedf0;
+
+    .sun {
+      transition-property: transform, opacity; /* 누를 때 색은 바탕과 함께 바로 바꾼다 */
+    }
   }
 
   svg {
@@ -38,14 +42,13 @@
   }
 
   .sun {
-    color: var(--topbar-text-color); /* 선은 글자색과 같게. 히어로 위의 색은 jekyll-theme-chirpy.scss 에 있다 */
+    color: var(--topbar-text-color); /* 선은 글자색과 같게 */
     stroke: currentColor;
     stroke-width: 1.7; /* 살 16 + 1.7 = 원 테두리 17.7 (1.66px, 언어 아이콘의 가로획과 같은 굵기) */
 
     circle {
       fill: transparent;
       stroke-width: 17.7;
-      transition: fill var(--hux-header-anim);
     }
   }
 
@@ -53,5 +56,18 @@
     color: #c9d4ff;
     opacity: 0;
     transform: translate(110%, 110%) rotate(90deg);
+  }
+
+  /* 다크: 해가 지고 달이 뜬 모양 */
+  [data-dark] & {
+    .sun {
+      opacity: 0;
+      transform: translate(-110%, 110%) rotate(-90deg);
+    }
+
+    .moon {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
