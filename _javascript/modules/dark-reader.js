@@ -41,7 +41,7 @@ const FIXES = {
     #language-switch a:is(:hover, [aria-current]) { background-color: rgb(11 77 244 / 12%) !important; }
 
     /* 라이트·다크 버튼: 전환 중의 해는 색을 바로 바꾼다 */
-    #theme-switch:hover { background-color: #444950 !important; }
+    @media (hover: hover) and (pointer: fine) { #theme-switch:hover { background-color: #444950 !important; } }
     #theme-switch .sun { color: #e8e6e3 !important; transition-property: transform, opacity; }
     #theme-switch .moon { color: #c9d4ff !important; }
 

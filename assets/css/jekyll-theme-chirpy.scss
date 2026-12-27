@@ -304,7 +304,9 @@ body:has(#theme-switch:hover) {
     }
 
     #theme-switch:hover {
-      background-color: #444950;
+      @media (hover: hover) and (pointer: fine) {
+        background-color: #444950;
+      }
     }
   }
 

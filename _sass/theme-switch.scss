@@ -20,7 +20,10 @@
   transition: background-color 200ms;
 
   &:hover {
-    background-color: #ebedf0;
+    /* 터치 화면은 누른 뒤에도 :hover 가 남으므로 마우스일 때만 칠한다 */
+    @media (hover: hover) and (pointer: fine) {
+      background-color: #ebedf0;
+    }
 
     .sun {
       transition-property: transform, opacity; /* 누를 때 색은 바탕과 함께 바로 바꾼다 */
