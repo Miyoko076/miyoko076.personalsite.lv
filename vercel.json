@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build:js && LANG=C.UTF-8 LC_ALL=C.UTF-8 JEKYLL_ENV=production bundle exec jekyll build",
+  "buildCommand": "npm run build:js && LANG=C.UTF-8 LC_ALL=C.UTF-8 JEKYLL_ENV=production bundle exec jekyll build -d _site/blog && cp _site/blog/404.html _site/blog/robots.txt _site/",
   "devCommand": "npm run dev:vercel -- $PORT",
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [{ "source": "/", "destination": "/blog/", "permanent": false }],
   "git": {
     "deploymentEnabled": false
   }
